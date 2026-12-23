@@ -20,7 +20,7 @@
 JoelHauser — оригинальный [BetterBepInEx](https://github.com/JoelHauser/BetterBepInEx).
 
 ## Перевод
-zzzNIKOzzz.
+zzzNIKOzzz
 
 ## Примечание
 BetterBepInExRU — отдельный плагин со своим GUID (com.mybutthasarash.BetterBepInExRU) и своим .cfg. Он не заменяет оригинал, а работает как самостоятельный мод. Если нужен оригинал — ставьте его отдельно.
