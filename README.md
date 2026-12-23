@@ -18,3 +18,6 @@
 
 ```powershell
 dotnet build -c Release -p:SPTPath="D:\Games\EscapeFromTarkov"
+```
+
+<img width="2560" height="1440" alt="2026-12-23_02-24-45" src="https://github.com/user-attachments/assets/0af8e36a-9af0-437d-852e-7733b300b670" />
