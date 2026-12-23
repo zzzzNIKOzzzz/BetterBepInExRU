@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace BetterBepInEx.Core
+namespace BetterBepInExRU.Core
 {
     /// <summary>
     /// Which blocks of a long scrolling list (headings and setting rows) to lay out. IMGUI lays out

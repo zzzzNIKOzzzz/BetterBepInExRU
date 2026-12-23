@@ -1,10 +1,14 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using BetterBepInEx.Core;
+using BetterBepInExRU.Core;
 using UnityEngine;
 
-namespace BetterBepInEx
+namespace BetterBepInExRU
 {
+    // The game's interop assemblies have global-namespace types with these names; an alias
+    // inside the namespace takes precedence over them.
+    using SearchQuery = BetterBepInExRU.Core.SearchQuery;
+
     /// <summary>The filter chips above a list of settings.</summary>
     internal enum RowFilter
     {
@@ -15,21 +19,12 @@ namespace BetterBepInEx
     internal sealed partial class MenuWindow
     {
         private static readonly RowFilter[] Filters = { RowFilter.All, RowFilter.Changed };
-
-        private static readonly GUIContent HiddenTag = new GUIContent("HIDDEN",
-            "The mod's author keeps this setting off the menu, often to work around a conflict or another "
-            + "problem. Change it only if the author tells you to.");
-
-        private static readonly GUIContent HiddenNote = new GUIContent(
-            "The author keeps these off the menu, often to fix a conflict or another problem. "
-            + "They show here because Show advanced is on. Change one only if the author tells you to.");
-
-        private static readonly string[] FilterNames = { "All  ", "Changed  " };
-
-        private static readonly GUIContent FavoriteLabel = new GUIContent("Favorite", "Listed under Favorites at the top of the mods list. Click to remove it.");
-        private static readonly GUIContent AddFavoriteLabel = new GUIContent("Add to favorites", "List this mod under Favorites at the top of the mods list");
-        private static readonly GUIContent WebsiteLabel = new GUIContent("Website", "Open this mod's website");
-
+        private static readonly GUIContent HiddenTag = new GUIContent(Localization.T("Pages_HiddenTag"), Localization.T("Pages_HiddenTagTooltip"));
+        private static readonly GUIContent HiddenNote = new GUIContent(Localization.T("Pages_HiddenNote"));
+        private static readonly string[] FilterNames = { Localization.T("Pages_FilterAll") + "  ", Localization.T("Pages_FilterChanged") + "  " };
+        private static readonly GUIContent FavoriteLabel = new GUIContent(Localization.T("Pages_Favorite"), Localization.T("Pages_FavoriteTooltip"));
+        private static readonly GUIContent AddFavoriteLabel = new GUIContent(Localization.T("Pages_AddFavorite"), Localization.T("Pages_AddFavoriteTooltip"));
+        private static readonly GUIContent WebsiteLabel = new GUIContent(Localization.T("Pages_Website"), Localization.T("Pages_WebsiteTooltip"));
         /// <summary>What a list was last built from. The same again means the same rows, so it is not built again.</summary>
         private struct ListSource
         {
@@ -71,7 +66,7 @@ namespace BetterBepInEx
         private bool _chipsShowHidden;
 
         private const string ModSearchControl = "bbeModSearch";
-        private static readonly GUIContent ModSearchHint = new GUIContent("Search this mod");
+        private static readonly GUIContent ModSearchHint = new GUIContent(Localization.T("Pages_ModSearchHint"));
 
         /// <summary>The search box on a mod's page: what is typed there, and the query made of it.</summary>
         private string _modSearch = string.Empty;
@@ -245,8 +240,8 @@ namespace BetterBepInEx
 
         private GUIContent AdvancedChipLabel()
         {
-            GUIContent label = CountedLabel("+", _filterHiddenCount, 22, " advanced");
-            label.tooltip = "Settings this list leaves out. Click to turn on Show advanced.";
+            GUIContent label = CountedLabel("+", _filterHiddenCount, 22, Localization.T("Pages_AdvancedSuffix"));
+            label.tooltip = Localization.T("Pages_AdvancedChipTooltip");
             return label;
         }
 
@@ -254,7 +249,7 @@ namespace BetterBepInEx
         {
             if (!shown)
             {
-                GUI.Button(Rect.zero, GUIContent.none, GUIStyle.none);
+                GUI.Button(UMath.RectZero, GUIContent.none, GUIStyle.none);
                 return false;
             }
             return GUI.Button(GUILayoutUtility.GetRect(label, style, NoExpand), label, style);
@@ -287,7 +282,7 @@ namespace BetterBepInEx
             // The list's row width, not the whole area: the box then ends where the rows do, clear of the scrollbar.
             float room = _rowWidth - chips - U(6) - _skin.SidebarFilter.margin.horizontal;
             _modSearchWraps = room < U(170);
-            _modSearchWidth = Mathf.Round(_modSearchWraps ? Mathf.Min(_rowWidth, U(320)) : Mathf.Min(room, U(280)));
+            _modSearchWidth = UMath.Round(_modSearchWraps ? UMath.Min(_rowWidth, U(320)) : UMath.Min(room, U(280)));
         }
 
         private void DrawModSearch()
@@ -331,9 +326,9 @@ namespace BetterBepInEx
             }
             GUI.enabled = true;
             GUI.enabled = page.ChangedCount > 0;
-            if (Confirm(page, "Reset mod", "Reset ", page.ChangedCount, 50, _skin.GhostDanger, NoExpand))
+            if (Confirm(page, Localization.T("Pages_ResetMod"), Localization.T("Pages_ResetPrefix"), page.ChangedCount, 50, _skin.GhostDanger, NoExpand))
             {
-                ResetRows(page.Rows, "reset " + page.DisplayName);
+                ResetRows(page.Rows, Localization.T("Pages_ResetUndoModFmt", page.DisplayName));
             }
             GUI.enabled = true;
             GUILayout.EndHorizontal();
@@ -372,10 +367,10 @@ namespace BetterBepInEx
                 }
                 if (listed == 0)
                 {
-                    _listEmpty = page.Rows.Count == 0 ? "This mod has no settings to change. It is listed so you can see everything that is loaded."
-                        : _rowQuery != null ? "No setting in this mod matches the search."
-                        : _filter != RowFilter.All ? "Nothing here matches the filter."
-                        : "This mod's author hides all of its settings or marks them advanced. Turn on Show advanced, at the top of the menu, to see them.";
+                    _listEmpty = page.Rows.Count == 0 ? Localization.T("Pages_EmptyNoSettings")
+                        : _rowQuery != null ? Localization.T("Pages_EmptyNoModSearch")
+                        : _filter != RowFilter.All ? Localization.T("Pages_EmptyNoFilter")
+                        : Localization.T("Pages_EmptyAllHidden");
                 }
             }
             DrawList(page.Guid);
@@ -385,13 +380,13 @@ namespace BetterBepInEx
 
         private void DrawSearchResults()
         {
-            Header(Cached("Search results"), _searchSummary);
+            Header(Cached(Localization.T("Pages_SearchResults")), _searchSummary);
             DrawFilterBar(_searchResults);
             if (BuildingList(PageSearch) && AddByPage(_searchResults, null) == 0)
             {
                 _listEmpty = _searchResults.Count == 0
-                    ? "Nothing matches. Every word has to appear in a mod's name, a setting's name, its section or its description."
-                    : "Nothing here matches the filter.";
+                    ? Localization.T("Pages_SearchEmpty")
+                    : Localization.T("Pages_EmptyNoFilter");
             }
             DrawList(PageSearch);
         }
@@ -402,13 +397,13 @@ namespace BetterBepInEx
         {
             GUILayout.BeginHorizontal();
             GUILayout.BeginVertical();
-            Header(Cached("Changed settings"), Cached("Every setting that is not at its default, across all mods."));
+            Header(Cached(Localization.T("Sidebar_ChangedSettings")), Cached(Localization.T("Pages_ChangedSubtitle")));
             GUILayout.EndVertical();
             GUILayout.FlexibleSpace();
             GUI.enabled = _model.ChangedCount > 0;
-            if (Confirm(PageChanged, "Reset all", "Reset all ", _model.ChangedCount, 51, _skin.GhostDanger, NoExpand))
+            if (Confirm(PageChanged, Localization.T("Pages_ResetAll"), Localization.T("Pages_ResetAllPrefix"), _model.ChangedCount, 51, _skin.GhostDanger, NoExpand))
             {
-                ResetRows(new List<Row>(_model.ChangedRows), "reset every mod");
+                ResetRows(new List<Row>(_model.ChangedRows), Localization.T("Pages_ResetUndoAll"));
             }
             GUI.enabled = true;
             GUILayout.EndHorizontal();
@@ -416,7 +411,7 @@ namespace BetterBepInEx
             DrawFilterBar(_model.ChangedRows);
             if (BuildingList(PageChanged) && AddByPage(_model.ChangedRows, null) == 0)
             {
-                _listEmpty = _model.ChangedCount == 0 ? "Every setting is at its default." : "Nothing here matches the filter.";
+                _listEmpty = _model.ChangedCount == 0 ? Localization.T("Pages_ChangedEmptyNone") : Localization.T("Pages_EmptyNoFilter");
             }
             DrawList(PageChanged);
         }
@@ -426,9 +421,9 @@ namespace BetterBepInEx
         private void DrawKeybinds()
         {
             int conflicts = _model.ConflictGroups.Count;
-            Header(Cached("Keybinds"), Cached(conflicts == 0
-                ? "Every key bound by a mod. No two settings share a key."
-                : "Every key bound by a mod. Keys that more than one setting uses come first; every mod bound to one reacts to it."));
+            Header(Cached(Localization.T("Sidebar_Keybinds")), Cached(conflicts == 0
+                ? Localization.T("Pages_KeybindsSubtitleNoConflicts")
+                : Localization.T("Pages_KeybindsSubtitleConflicts")));
             GUILayout.Space(U(6));
 
             if (BuildingList(PageKeybinds))
@@ -439,7 +434,7 @@ namespace BetterBepInEx
                 {
                     if (!_conflictLabels.TryGetValue(group, out GUIContent title))
                     {
-                        title = new GUIContent(ShortcutText(group[0].Setting.Get()) + "   used by " + group.Count + " settings");
+                        title = new GUIContent(Localization.T("Pages_ConflictUsedByFmt", ShortcutText(group[0].Setting.Get()), group.Count));
                         _conflictLabels[group] = title;
                     }
                     // Every conflict heading is one line in one style: one height, kept under one
@@ -453,11 +448,11 @@ namespace BetterBepInEx
                 listed += AddByPage(_model.KeybindRows, _shownInConflicts);
                 if (_model.KeybindRows.Count == 0)
                 {
-                    _listEmpty = "No mod has a keybind setting.";
+                    _listEmpty = Localization.T("Pages_KeybindsEmpty");
                 }
                 else if (listed == 0)
                 {
-                    _listEmpty = "Nothing here matches the filter.";
+                    _listEmpty = Localization.T("Pages_EmptyNoFilter");
                 }
             }
             DrawList(PageKeybinds);
@@ -643,7 +638,7 @@ namespace BetterBepInEx
         {
             // What a row's height depends on. Show hidden and search change which rows are listed,
             // not how tall they are.
-            int width = Mathf.RoundToInt(_rowWidth);
+            int width = UMath.RoundToInt(_rowWidth);
             int flags = _plugin.ShowDescriptions.Value ? 1 : 0;
             if (width != _listWidth || flags != _listFlags)
             {
@@ -658,7 +653,7 @@ namespace BetterBepInEx
             if (sameList && (_filter != _listFilter || newRowQuery) || key == PageSearch && !ReferenceEquals(_query, _listQuery))
             {
                 // The same list filtered or searched differently, or a new search: start from the top.
-                pos = Vector2.zero;
+                pos = UMath.Vector2Zero;
             }
             if (!sameList || _filter != _listFilter || newRowQuery || !ReferenceEquals(_query, _listQuery))
             {
@@ -677,8 +672,8 @@ namespace BetterBepInEx
                 _blocksChanged = false;
                 _heightsChanged = false;
                 GUIStyle desc = _skin.Description;
-                float charWidth = Mathf.Max(4f, (desc.fontSize > 0 ? desc.fontSize : U(13)) * 0.5f);
-                _descCharsPerLine = Mathf.Max(10f, (_rowWidth - _valueWidth - U(60)) / charWidth);
+                float charWidth = UMath.Max(4f, (desc.fontSize > 0 ? desc.fontSize : U(13)) * 0.5f);
+                _descCharsPerLine = UMath.Max(10f, (_rowWidth - _valueWidth - U(60)) / charWidth);
 
                 _virtual.Clear();
                 int anchor = -1;
@@ -700,13 +695,13 @@ namespace BetterBepInEx
                 }
             }
 
-            float view = _listViewHeight > 0f ? _listViewHeight : _rect.height;
-            _listMaxScroll = Mathf.Max(0f, _virtual.Total + U(32) - view);
-            pos.y = Mathf.Clamp(pos.y, 0f, _listMaxScroll);
-            _wheelTarget = Mathf.Clamp(_wheelTarget, 0f, _listMaxScroll);
+            float view = _listViewHeight > 0f ? _listViewHeight : UMath.Height(_rect);
+            _listMaxScroll = UMath.Max(0f, _virtual.Total + U(32) - view);
+            pos.y = UMath.Clamp(pos.y, 0f, _listMaxScroll);
+            _wheelTarget = UMath.Clamp(_wheelTarget, 0f, _listMaxScroll);
             _scroll[key] = pos;
 
-            _virtual.Arrange(pos.y, view, Mathf.Max(U(160), view * 0.25f), view, U(36), 8);
+            _virtual.Arrange(pos.y, view, UMath.Max(U(160), view * 0.25f), view, U(36), 8);
             _topSpace = _virtual.TopSpace;
             _bottomSpace = _virtual.BottomSpace;
             _knownRun = _virtual.First;
@@ -739,7 +734,7 @@ namespace BetterBepInEx
             }
             if (_plugin.ShowDescriptions.Value && b.Row.Description != null)
             {
-                h += _skin.Description.lineHeight * Mathf.Ceil(b.Row.Description.Length / _descCharsPerLine) + U(4);
+                h += _skin.Description.lineHeight * UMath.Ceil(b.Row.Description.Length / _descCharsPerLine) + U(4);
             }
             return h;
         }
@@ -784,9 +779,9 @@ namespace BetterBepInEx
             _scroll.TryGetValue(key, out Vector2 pos);
 
             // The wheel eases towards where it points rather than jumping a notch at a time.
-            if (type == EventType.ScrollWheel && e.delta.y != 0f && _listViewRect.Contains(e.mousePosition))
+            if (type == EventType.ScrollWheel && e.delta.y != 0f && UMath.Contains(_listViewRect, e.mousePosition))
             {
-                _wheelTarget = Mathf.Clamp((_wheeling ? _wheelTarget : pos.y) + e.delta.y * U(20), 0f, _listMaxScroll);
+                _wheelTarget = UMath.Clamp((_wheeling ? _wheelTarget : pos.y) + e.delta.y * U(20), 0f, _listMaxScroll);
                 _wheeling = true;
                 _listMovedAt = Time.realtimeSinceStartup;
                 e.Use();
@@ -810,7 +805,7 @@ namespace BetterBepInEx
             if (type == EventType.Repaint)
             {
                 _listViewRect = GUILayoutUtility.GetLastRect();
-                _listViewHeight = _listViewRect.height;
+                _listViewHeight = UMath.Height(_listViewRect);
             }
 
             if (_virtual.Offscreen.Count > 0)
@@ -830,14 +825,14 @@ namespace BetterBepInEx
             {
                 if (_wheeling)
                 {
-                    float step = 1f - Mathf.Exp(-Mathf.Min(Time.unscaledDeltaTime, 0.1f) * 16f);
-                    pos.y = Mathf.Abs(_wheelTarget - pos.y) < 0.5f ? _wheelTarget : pos.y + (_wheelTarget - pos.y) * step;
+                    float step = 1f - UMath.Exp(-UMath.Min(Time.unscaledDeltaTime, 0.1f) * 16f);
+                    pos.y = UMath.Abs(_wheelTarget - pos.y) < 0.5f ? _wheelTarget : pos.y + (_wheelTarget - pos.y) * step;
                     _wheeling = pos.y != _wheelTarget;
                     _listMovedAt = Time.realtimeSinceStartup;
                 }
                 RememberAnchor(pos.y);
             }
-            else if (type != EventType.Layout && shown != pos)
+            else if (type != EventType.Layout && UMath.Neq(shown, pos))
             {
                 // Dragged the scrollbar: that wins over the wheel, and over the remembered row.
                 pos = shown;
@@ -883,13 +878,13 @@ namespace BetterBepInEx
             if (Event.current.type == EventType.Repaint)
             {
                 Rect r = GUILayoutUtility.GetLastRect();
-                if (!_virtual.Known(i) || r.height != _virtual.Height(i))
+                if (!_virtual.Known(i) || UMath.Height(r) != _virtual.Height(i))
                 {
-                    StoreHeight(b, r.height);
+                    StoreHeight(b, UMath.Height(r));
                 }
                 if (!offscreen)
                 {
-                    _virtual.Shown(i, r.y, r.height);
+                    _virtual.Shown(i, UMath.Y(r), UMath.Height(r));
                 }
             }
         }
@@ -954,7 +949,7 @@ namespace BetterBepInEx
             {
                 _model.History.EndGroup();
             }
-            SetStatus("Reset " + n + Plural(n, " setting", " settings") + ". Ctrl+Z undoes it.");
+            SetStatus(Localization.T("Reset_DoneFmt", n, Localization.T(n == 1 ? "Search_SettingOne" : "Search_SettingMany")));
         }
 
         // ------------------------------------------------------------------ one setting
@@ -975,12 +970,12 @@ namespace BetterBepInEx
         {
             GUILayout.BeginHorizontal(CardStyle(first, last));
             bool repaint = Event.current.type == EventType.Repaint && !offscreen;
-            if (repaint && known.width > 0f && !ListMoving && known.Contains(Event.current.mousePosition))
+            if (repaint && UMath.Width(known) > 0f && !ListMoving && UMath.Contains(known, Event.current.mousePosition))
             {
                 // The hover goes under the row's text, so it needs the rect before the row is
                 // laid out. Rows only light up once the list stops: a list scrolling under a
                 // still cursor would flicker every row it passes.
-                _skin.RowHover.Draw(new Rect(known.x + U(3), known.y + U(3), known.width - U(6), known.height - U(6)), false, false, false, false);
+                _skin.RowHover.Draw(new Rect(UMath.X(known) + U(3), UMath.Y(known) + U(3), UMath.Width(known) - U(6), UMath.Height(known) - U(6)), false, false, false, false);
             }
 
             GUILayout.BeginVertical();
@@ -997,7 +992,7 @@ namespace BetterBepInEx
             {
                 if (row.ResetLabel == null)
                 {
-                    row.ResetLabel = new GUIContent("Reset", "Back to " + DefaultText(row));
+                    row.ResetLabel = new GUIContent(Localization.T("Common_Reset"), Localization.T("Pages_ResetTooltipFmt", DefaultText(row)));
                 }
                 if (GUILayout.Button(row.ResetLabel, _skin.LinkButton, NoExpand))
                 {
@@ -1019,7 +1014,7 @@ namespace BetterBepInEx
             GUI.enabled = enabled && !row.IsReadOnly;
             if (_failedRows.Contains(row))
             {
-                GUILayout.Label("This setting failed to draw. The BepInEx log has the error.", _skin.Small);
+                GUILayout.Label(Localization.T("Pages_DrawFailed"), _skin.Small);
             }
             else
             {
@@ -1027,14 +1022,14 @@ namespace BetterBepInEx
                 {
                     DrawValue(row);
                 }
-                catch (ExitGUIException)
+                catch (Exception exitGui) when (Il2CppErrors.IsExitGui(exitGui))
                 {
                     throw;
                 }
-                catch (Exception e) when (!(e is ArgumentException))
+                catch (Exception e) when (!Il2CppErrors.IsArgument(e))
                 {
                     _failedRows.Add(row);
-                    BetterBepInExPlugin.Log.LogError("Failed to draw " + row.Page.DisplayName + " / " + row.Name.text + ": " + e);
+                    BetterBepInExRUPlugin.Logger.LogError("Failed to draw " + row.Page.DisplayName + " / " + row.Name.text + ": " + e);
                 }
             }
             GUI.enabled = enabled;
@@ -1048,13 +1043,13 @@ namespace BetterBepInEx
                 Rect r = GUILayoutUtility.GetLastRect();
                 if (!first)
                 {
-                    _skin.Fill(new Rect(r.x + U(16), r.y, r.width - U(32), 1), Skin.Divider);
+                    _skin.Fill(new Rect(UMath.X(r) + U(16), UMath.Y(r), UMath.Width(r) - U(32), 1), Skin.Divider);
                 }
                 bool conflict = _model.Conflicts.ContainsKey(row);
                 if (row.IsChanged || conflict)
                 {
-                    float h = Mathf.Max(U(16), r.height - U(28));
-                    _skin.Fill(new Rect(r.x + U(5), r.y + (r.height - h) / 2f, U(3), h), conflict ? Skin.Danger : Skin.Accent);
+                    float h = UMath.Max(U(16), UMath.Height(r) - U(28));
+                    _skin.Fill(new Rect(UMath.X(r) + U(5), UMath.Y(r) + (UMath.Height(r) - h) / 2f, U(3), h), conflict ? Skin.Danger : Skin.Accent);
                 }
             }
         }
@@ -1073,11 +1068,11 @@ namespace BetterBepInEx
                 }
                 if (advanced)
                 {
-                    GUILayout.Label(Cached("ADVANCED"), _skin.Tag, NoExpand);
+                    GUILayout.Label(Cached(Localization.T("Pages_TagAdvanced")), _skin.Tag, NoExpand);
                 }
                 if (readOnly)
                 {
-                    GUILayout.Label(Cached("READ ONLY"), _skin.Tag, NoExpand);
+                    GUILayout.Label(Cached(Localization.T("Pages_TagReadOnly")), _skin.Tag, NoExpand);
                 }
                 GUILayout.FlexibleSpace();
                 GUILayout.EndHorizontal();
@@ -1087,9 +1082,9 @@ namespace BetterBepInEx
                 if (!_conflictLabels.TryGetValue(others, out GUIContent note))
                 {
                     Row first = others[0];
-                    note = new GUIContent("Same key as " + first.Page.DisplayName + " › " + first.Name.text
-                                          + (others.Count > 1 ? "  (+" + (others.Count - 1) + " more)" : string.Empty),
-                        "Open the Keybinds page");
+                    string more = others.Count > 1 ? Localization.T("Pages_ConflictMoreFmt", others.Count - 1) : string.Empty;
+                    note = new GUIContent(Localization.T("Pages_SameKeyAsFmt", first.Page.DisplayName, first.Name.text) + more,
+                        Localization.T("Pages_OpenKeybindsTooltip"));
                     _conflictLabels[others] = note;
                 }
                 // Wraps instead of widening the row, so it never pushes the control column over.
@@ -1109,13 +1104,13 @@ namespace BetterBepInEx
                 case RowKind.KeyCode:
                     return ShortcutText(def);
                 case RowKind.Bool:
-                    return def is bool b && b ? "on" : "off";
+                    return def is bool b && b ? Localization.T("Common_On") : Localization.T("Common_Off");
                 case RowKind.Enum:
                 case RowKind.List:
-                    return SettingsModel.OptionText(def);
+                    return LocalizedOption(def).text;
                 default:
-                    string s = def == null ? "nothing" : Convert.ToString(def, System.Globalization.CultureInfo.InvariantCulture);
-                    return s.Length > 60 ? s.Substring(0, 60) + "..." : s.Length == 0 ? "empty" : s;
+                    string s = def == null ? Localization.T("Pages_Nothing") : Convert.ToString(def, System.Globalization.CultureInfo.InvariantCulture);
+                    return s.Length > 60 ? s.Substring(0, 60) + "..." : s.Length == 0 ? Localization.T("Pages_Empty") : s;
             }
         }
     }

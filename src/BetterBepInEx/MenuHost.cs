@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace BetterBepInEx
+namespace BetterBepInExRU
 {
     /// <summary>
     /// Draws the menu. A component of its own, enabled only while the menu is open: Unity runs
@@ -9,6 +9,8 @@ namespace BetterBepInEx
     /// </summary>
     internal sealed class MenuHost : MonoBehaviour
     {
+        public MenuHost(System.IntPtr pointer) : base(pointer) { }
+
         internal MenuWindow Menu;
 
         private void OnGUI()

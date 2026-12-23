@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace BetterBepInEx.Core
+namespace BetterBepInExRU.Core
 {
     /// <summary>
     /// Undo and redo for setting changes made through the menu. No game or Unity dependency, so the

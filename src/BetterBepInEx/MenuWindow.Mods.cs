@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using BetterBepInEx.Core;
+using BetterBepInExRU.Core;
 using UnityEngine;
 
-namespace BetterBepInEx
+namespace BetterBepInExRU
 {
     /// <summary>How the sidebar orders mods. The descriptions are what the settings dropdown shows.</summary>
     public enum ModSort

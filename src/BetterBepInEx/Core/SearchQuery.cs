@@ -1,6 +1,6 @@
 using System;
 
-namespace BetterBepInEx.Core
+namespace BetterBepInExRU.Core
 {
     /// <summary>
     /// The search box. Every word typed has to appear somewhere in a setting's text (its mod name,

@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using UnityEngine;
 
-namespace BetterBepInEx
+namespace BetterBepInExRU
 {
     /// <summary>
     /// The right, middle and side mouse buttons, read from Windows itself, for binding a key.

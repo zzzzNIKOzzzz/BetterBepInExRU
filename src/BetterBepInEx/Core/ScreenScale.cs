@@ -1,6 +1,6 @@
 using System;
 
-namespace BetterBepInEx.Core
+namespace BetterBepInExRU.Core
 {
     /// <summary>
     /// How big the menu is drawn for a given resolution. The layout is designed at 1920x1080.

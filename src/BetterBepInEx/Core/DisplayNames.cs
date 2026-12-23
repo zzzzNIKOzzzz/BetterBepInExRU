@@ -1,6 +1,6 @@
 using System;
 
-namespace BetterBepInEx.Core
+namespace BetterBepInExRU.Core
 {
     /// <summary>
     /// Mod names as the sidebar shows and sorts them. BepInEx plugin names are whatever the author

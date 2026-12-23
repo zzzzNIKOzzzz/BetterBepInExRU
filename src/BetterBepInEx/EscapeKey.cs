@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace BetterBepInEx
+namespace BetterBepInExRU
 {
     /// <summary>
     /// Esc, read from the keyboard itself. Not from IMGUI: its key events go to the focused window,

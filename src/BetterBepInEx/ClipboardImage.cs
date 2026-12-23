@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using UnityEngine;
 
-namespace BetterBepInEx
+namespace BetterBepInExRU
 {
     /// <summary>
     /// Puts a picture on the Windows clipboard, so it pastes straight into Discord or anywhere else.
@@ -88,7 +88,7 @@ namespace BetterBepInEx
             }
             catch (Exception e)
             {
-                BetterBepInExPlugin.Log.LogWarning("Could not copy the screenshot to the clipboard: " + e.Message);
+                BetterBepInExRUPlugin.Logger.LogWarning("Could not copy the screenshot to the clipboard: " + e.Message);
                 return false;
             }
         }
