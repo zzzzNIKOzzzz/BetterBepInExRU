@@ -16,12 +16,13 @@
 
 Требуется установленный SPT 5.0 (запущенный хотя бы раз, чтобы BepInEx сгенерировал interop\).
 
-Благодарности
-JoelHauser — оригинальный BetterBepInEx.
+## Благодарности
+JoelHauser — оригинальный [BetterBepInEx](https://github.com/JoelHauser/BetterBepInEx).
 
-Перевод: zzzNIKOzzz.
+## Перевод
+zzzNIKOzzz.
 
-Примечание
+## Примечание
 BetterBepInExRU — отдельный плагин со своим GUID (com.mybutthasarash.BetterBepInExRU) и своим .cfg. Он не заменяет оригинал, а работает как самостоятельный мод. Если нужен оригинал — ставьте его отдельно.
 
 ## Сборка
