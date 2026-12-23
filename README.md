@@ -1,33 +1,20 @@
-# BetterBepInEx
+# BetterBepInExRU
 
-A replacement for SPT's F12 mod settings menu. Same hotkey, same settings, a much better window.
+Русская локализация [BetterBepInEx](https://github.com/JoelHauser/BetterBepInEx) для SPT 5.0 (ветка `spt-5.0`, версия 2.0.0). Заменяет стандартное меню настроек F12 (BepInEx Configuration Manager) на улучшенное окно с переводом интерфейса и настроек самого мода.
 
-## What you get
+## Что внутри
 
-- **Sidebar of mods** with favorites and a filter box.
-- **Search every setting** across all mods (Ctrl+F), or just the mod you're on.
-- **See what you changed**: changed settings are marked and listed on one page. Reset one, a
-  whole mod, or everything.
-- **Undo and redo** with Ctrl+Z / Ctrl+Y.
-- **Keybinds page** listing every mod's keys, with keys that several mods share at the top.
-- **Screenshot a mod's settings**: one click saves a picture of every setting, with your changes
-  marked, and copies it so you can paste it straight into Discord when someone asks for your config.
-- **Smooth sliders and scrolling**, with the number beside every slider (percents too) open to typing, a resizable window, and text that scales with your screen.
-- **Show advanced** in the title bar for hidden and advanced settings.
-- **Make it yours**: five themes, eight fonts, your own accent color, a color for the category
-  headings inside a mod, text size and compact rows.
-- **Holds you still in raid** while the menu is open, and Esc closes it.
+- Полный перевод интерфейса: заголовки, кнопки, подсказки, страницы «Изменённые настройки» и «Клавиши», выпадающие списки шрифтов/тем/сортировки.
+- Русские названия и описания всех настроек BetterBepInEx (через `ConfigurationManagerAttributes` — ключи в `.cfg` остаются английскими).
+- Автоопределение языка игры (SPT → Unity → fallback на English).
 
-Mods with their own custom settings controls keep working.
+## Установка
 
-## Install
+1. Скачать `BetterBepInExRU.dll` из релиза.
+2. Скопировать в `BepInEx\plugins\BetterBepInExRU\`.
+3. Запустить игру. Клиентский мод, серверная часть не требуется.
 
-Unzip into your SPT folder, so `BetterBepInEx.dll` lands in `BepInEx\plugins`. Client only.
+## Сборка
 
-To get the stock menu back, turn off **Use the new menu** on BetterBepInEx's page.
-
-## Building
-
-```
-scripts\pack.ps1 -SPTPath <your SPT folder>
-```
+```powershell
+dotnet build -c Release -p:SPTPath="D:\Games\EscapeFromTarkov"
